@@ -6,9 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    <table>
+    <table border="1">
         <thead>
             <tr>
+                <th>Numéro de licence</th>
+                <th>Nom d'utilisateur</th>
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>Email</th>
@@ -18,10 +20,17 @@
         <tbody>
             {% for doctor in doctors %}
             <tr>
+                <td>{{doctor.license_number}}</td>
+                <td>{{doctor.username}}</td>
                 <td>{{ doctor.last_name }}</td>
                 <td>{{ doctor.first_name }}</td>
                 <td>{{ doctor.email }}</td>
-                <td>{{ doctor.specialties.all|join:", "  }}</td>
+                <td><a href="{% url 'doctor_detail' doctor.id %}">Voir les détails</a></td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Aucun médecin trouvé.</td>
             </tr>
             {% endfor %}
         </tbody>
